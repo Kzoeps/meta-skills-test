@@ -1,6 +1,6 @@
 ---
 name: hypercerts
-description: Find and install Hypercerts agent skills for ePDS login, Hyperindex GraphQL querying, Hypercerts lexicons, ATProto records, and related developer workflows. Use when the user asks about Hypercerts, ePDS auth, ATProto OAuth, Hyperindex, org.hypercerts.* records, app.certified.* records, lexicons, or which Hypercerts skill to install.
+description: Use this skill when a user asks which Hypercerts skill to use, how to install Hypercerts skills, or needs help discovering focused skills for Hypercerts developer workflows such as ePDS login, Hyperindex GraphQL querying, Hypercerts lexicons, ATProto records, org.hypercerts.* records, app.certified.* records, and future Hypercerts tools. This is a catalog and installer skill; after installation, read and follow the focused skill's own SKILL.md.
 ---
 
 # Hypercerts Skills
@@ -9,11 +9,21 @@ This is a meta-skill for discovering and installing focused Hypercerts agent ski
 
 Use this skill when a user asks about Hypercerts but the right focused skill is not installed yet, or when they ask which Hypercerts skill they need.
 
-Do not try to invoke another skill by name from this skill. The portable Agent Skills format does not define cross-skill invocation. Instead:
+## Default procedure
 
-1. Identify the focused skill that matches the task.
-2. If the user wants to install it, use the `npx skills add` command for that source repository.
-3. After installation, rely on the installed skill's own `description` and instructions for future matching.
+1. Match the user's task to the focused skill in the skill map.
+2. Install that focused skill from its source repository.
+3. Use `--yes` when installing from an automated agent, script, CI job, or any other non-interactive environment.
+4. If source-repository installation fails, retry with the direct-directory fallback install.
+5. Locate and read the installed focused skill's `SKILL.md`.
+6. Continue using the focused skill's own instructions.
+
+## Gotchas
+
+- This meta-skill does not contain the full task instructions for ePDS, Hyperindex, or Hypercerts lexicons.
+- Do not try to invoke another skill by name from this skill. The portable Agent Skills format does not define cross-skill invocation.
+- In non-interactive environments, always use `--yes`; otherwise `npx skills` may wait for keyboard input.
+- Do not assume where a skill was installed. Locate its `SKILL.md` if needed.
 
 ## Skill map
 
@@ -114,6 +124,6 @@ For any focused Hypercerts skill:
 
 ## More detail
 
-- [Install reference](references/install.md)
-- [Skill map](references/skill-map.md)
-- [Contribution checklist](references/contribution-checklist.md)
+- Read [the install reference](references/install.md) when installing skills, handling install failures, or locating installed skills.
+- Read [the skill map](references/skill-map.md) when unsure which focused skill matches the task.
+- Read [the contribution checklist](references/contribution-checklist.md) only when adding a new skill to this catalog.

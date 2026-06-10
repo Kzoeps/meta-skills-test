@@ -1,5 +1,7 @@
 # Installing Hypercerts Skills
 
+Read this file when installing focused Hypercerts skills, handling install failures, or locating installed skills.
+
 Use `npx skills add` to install focused Hypercerts skills into whichever supported agent the user chooses.
 
 ## Current skills

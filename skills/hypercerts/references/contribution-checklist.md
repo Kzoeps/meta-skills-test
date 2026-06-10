@@ -42,3 +42,14 @@ When a new skill passes the checks:
 2. Add install commands to `references/install.md`.
 3. Add task-matching guidance to `references/skill-map.md`.
 4. Add the source link to the root `README.md`.
+
+## Validation
+
+Before publishing a catalog update, validate the local skill and confirm it is discoverable:
+
+```bash
+npx skills-ref validate ./skills/hypercerts
+npx skills add . --list
+```
+
+The validator should report `Valid skill: ./skills/hypercerts`, and the list command should show the `hypercerts` skill.
